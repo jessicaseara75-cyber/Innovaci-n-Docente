@@ -1,0 +1,1253 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UT 5: Condiciones de Trabajo y Salario - Integración Social</title>
+    <!-- Tailwind CSS for modern styling -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Lucide Icons for visual elements -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap');
+        
+        :root {
+            scroll-behavior: smooth;
+        }
+
+        body { 
+            font-family: 'Inter', sans-serif; 
+        }
+
+        /* Tab Content Management */
+        .tab-content { display: none; }
+        .tab-content.active { 
+            display: block; 
+            animation: fadeIn 0.4s ease-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .active-tab { 
+            border-bottom: 3px solid #3b82f6; 
+            color: #3b82f6; 
+            font-weight: 600; 
+        }
+
+        /* Tool buttons interaction */
+        .tool-btn {
+            transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+            display: inline-flex;
+            align-items: center;
+        }
+        .tool-btn:hover {
+            transform: translateY(-2px);
+            filter: brightness(0.95);
+            box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1);
+        }
+        .tool-btn:active {
+            transform: translateY(0px);
+        }
+
+        /* Chat Bubble Animations */
+        .chat-bubble {
+            animation: popIn 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+        @keyframes popIn {
+            from { opacity: 0; transform: scale(0.9) translateY(10px); }
+            to { opacity: 1; transform: scale(1) translateY(0); }
+        }
+
+        /* Custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f5f9;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 10px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8;
+        }
+
+        /* TEA Support Styles */
+        .pictogram-card {
+            border: 3px solid #e2e8f0;
+            transition: all 0.3s ease;
+        }
+        .pictogram-card.active {
+            border-color: #3b82f6;
+            background-color: #eff6ff;
+            transform: scale(1.05);
+        }
+
+        /* Gantt Chart Styles */
+        .gantt-bar {
+            height: 35px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            padding: 0 12px;
+            font-size: 11px;
+            font-weight: 700;
+            color: white;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+        }
+
+        /* Circular Chart Utility */
+        .circle-chart {
+            transform: rotate(-90deg);
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-900 min-h-screen flex flex-col">
+
+    <!-- Header / Navigation -->
+    <header class="bg-white shadow-sm sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 py-4 flex flex-col md:flex-row justify-between items-center gap-4">
+            <div class="flex items-center gap-3">
+                <div class="bg-blue-600 p-2 rounded-lg text-white shadow-lg shadow-blue-200">
+                    <i data-lucide="briefcase"></i>
+                </div>
+                <div>
+                    <h1 class="text-xl font-bold leading-tight">Integra Laboral</h1>
+                    <p class="text-xs text-slate-500 font-medium">1º GS Integración Social - IES La Laboral</p>
+                </div>
+            </div>
+            <nav class="flex overflow-x-auto w-full md:w-auto no-scrollbar gap-2 md:gap-4 text-sm font-medium">
+                <button onclick="showTab('info')" id="tab-info" class="tab-btn active-tab whitespace-nowrap px-3 py-2 transition-all hover:text-blue-500">Planificación</button>
+                <button onclick="showTab('teoria')" id="tab-teoria" class="tab-btn whitespace-nowrap px-3 py-2 transition-all hover:text-blue-500">Teoría</button>
+                <button onclick="showTab('actividades')" id="tab-actividades" class="tab-btn whitespace-nowrap px-3 py-2 transition-all hover:text-blue-500">Actividades</button>
+                <button onclick="showTab('intervenciones')" id="tab-intervenciones" class="tab-btn whitespace-nowrap px-3 py-2 transition-all hover:text-blue-500">Laboratorio</button>
+                <button onclick="showTab('evaluacion')" id="tab-evaluacion" class="tab-btn whitespace-nowrap px-3 py-2 transition-all hover:text-blue-500">Evaluación</button>
+            </nav>
+        </div>
+    </header>
+
+    <main class="max-w-7xl mx-auto px-4 py-8 flex-grow">
+        
+        <!-- SECTION 1: PLANIFICACIÓN / INFORMACIÓN -->
+<section id="info" class="tab-content active space-y-8">
+    <div class="grid md:grid-cols-3 gap-6">
+        <div class="md:col-span-2 space-y-6">
+            <div class="bg-white p-6 md:p-8 rounded-3xl shadow-sm border border-slate-100">
+                <h2 class="text-3xl font-bold mb-8 flex items-center gap-3">
+                    <i data-lucide="briefcase" class="w-8 h-8 text-blue-600"></i> Contextualización
+                </h2>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-5 mb-8">
+                    <div class="flex items-start gap-4 p-5 bg-slate-50 rounded-2xl border border-slate-100 shadow-inner">
+                        <div class="p-3 bg-blue-100 rounded-full text-blue-700">
+                            <i data-lucide="school" class="w-6 h-6"></i>
+                        </div>
+                        <div>
+                            <span class="block text-sm font-medium text-slate-500">Centro y Grupo</span>
+                            <span class="block text-xl font-semibold text-slate-900 leading-tight">IES La Laboral de La Laguna</span>
+                            <span class="block text-lg font-medium text-slate-700 mt-1">Grupo de 20 estudiantes</span>
+                        </div>
+                    </div>
+
+    
+
+                    <div class="flex items-start gap-4 p-5 bg-slate-50 rounded-2xl border border-slate-100 shadow-inner">
+                        <div class="p-3 bg-purple-100 rounded-full text-purple-700">
+                            <i data-lucide="calendar-days" class="w-6 h-6"></i>
+                        </div>
+                        <div>
+                            <span class="block text-sm font-medium text-slate-500">Temporización</span>
+                            <span class="block text-xl font-semibold text-slate-900">2º Trimestre</span>
+                        </div>
+                    </div>
+
+                    <div class="flex items-start gap-4 p-5 bg-slate-50 rounded-2xl border border-slate-100 shadow-inner sm:col-span-2">
+                        <div class="p-3 bg-amber-100 rounded-full text-amber-700">
+                            <i data-lucide="book-open-check" class="w-6 h-6"></i>
+                        </div>
+                        <div>
+                            <span class="block text-sm font-medium text-slate-500">Módulo Académico</span>
+                            <em class="block text-xl font-semibold text-slate-900 not-italic">Itinerario Personal para la Empleabilidad I</em>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="mt-6 flex flex-wrap gap-2.5 pt-6 border-t border-slate-100">
+                    <span class="bg-blue-50 text-blue-700 px-4 py-2 rounded-full text-base font-semibold flex items-center gap-2">
+                        <i data-lucide="users" class="w-5 h-5"></i> Integración Social
+                    </span>
+
+                    <span class="bg-green-50 text-green-700 px-4 py-2 rounded-full text-base font-semibold flex items-center gap-2">
+                        <i data-lucide="globe" class="w-5 h-5"></i> ODS 10: Reducción Desigualdades
+                    </span>
+
+                    <span class="bg-purple-50 text-purple-700 px-4 py-2 rounded-full text-base font-semibold flex items-center gap-2">
+                        <i data-lucide="calendar" class="w-5 h-5"></i> 9 Sesiones
+                    </span>
+                </div>
+            </div>
+
+                    <div class="bg-white p-6 md:p-8 rounded-3xl shadow-sm border border-slate-100">
+                        <h2 class="text-2xl font-bold mb-4">Justificación y Objetivos</h2>
+                        <div class="space-y-4">
+                            <p class="text-slate-700">Aborda contenidos clave para la futura incorporación laboral, promoviendo el respeto a los derechos laborales y la igualdad. Se vincula directamente con la <strong>Meta 10.2 del ODS 10</strong>, orientada a promover la inclusión social, económica y laboral.</p>
+                            <div class="border-l-4 border-amber-400 pl-4 bg-amber-50 p-5 rounded-r-2xl">
+                                <h3 class="font-bold text-amber-800 flex items-center gap-2">
+                                    <i data-lucide="target" class="w-5 h-5"></i> Objetivo Principal:
+                                </h3>
+                                <p class="text-amber-900 text-sm italic mt-1">"Comprender el funcionamiento del mercado laboral, atendiendo a las dificultades de acceso de personas con discapacidad, analizando condiciones laborales desde una perspectiva crítica y comprometida."</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="space-y-6">
+                    <div class="bg-blue-600 text-white p-6 rounded-3xl shadow-xl">
+                        <h3 class="font-bold mb-4 flex items-center gap-2 text-lg">
+                            <i data-lucide="book-open"></i> Contenidos Clave
+                        </h3>
+                        <ul class="space-y-3 text-blue-50 text-sm">
+                            <li class="flex items-start gap-2">
+                                <i data-lucide="check-circle" class="w-5 h-5 mt-0.5 text-blue-200"></i> 
+                                <span>1. La jornada de trabajo</span>
+                            </li>
+                            <li class="flex items-start gap-2">
+                                <i data-lucide="check-circle" class="w-5 h-5 mt-0.5 text-blue-200"></i> 
+                                <span>2. Descansos: festivos y vacaciones</span>
+                            </li>
+                            <li class="flex items-start gap-2">
+                                <i data-lucide="check-circle" class="w-5 h-5 mt-0.5 text-blue-200"></i> 
+                                <span>3. Permisos retribuidos</span>
+                            </li>
+                            <li class="flex items-start gap-2">
+                                <i data-lucide="check-circle" class="w-5 h-5 mt-0.5 text-blue-200"></i> 
+                                <span>4. Contrato de trabajo y sus modalidades</span>
+                            </li>
+                            <li class="flex items-start gap-2">
+                                <i data-lucide="check-circle" class="w-5 h-5 mt-0.5 text-blue-200"></i> 
+                                <span>5. Nuevos entornos laborales</span>
+                            </li>
+                            <li class="flex items-start gap-2">
+                                <i data-lucide="check-circle" class="w-5 h-5 mt-0.5 text-blue-200"></i> 
+                                <span>6. El salario</span>
+                            </li>
+                            <li class="flex items-start gap-2">
+                                <i data-lucide="check-circle" class="w-5 h-5 mt-0.5 text-blue-200"></i> 
+                                <span>7. La nómina</span>
+                            </li>
+                        </ul>
+                    </div>
+                    <div class="bg-white p-6 rounded-3xl shadow-sm border border-slate-100">
+                        <h3 class="font-bold mb-4 text-slate-800">Metodologías</h3>
+                        <p class="text-xs text-slate-500 mb-4">Combinamos enfoques para un aprendizaje significativo:</p>
+                        <div class="grid grid-cols-2 gap-3">
+                            <div class="bg-slate-50 p-3 rounded-xl text-center border border-slate-100">
+                                <span class="text-xs font-bold text-slate-700 block">ABP</span>
+                                <span class="text-[8px] text-slate-400">Proyectos</span>
+                            </div>
+                            <div class="bg-slate-50 p-3 rounded-xl text-center border border-slate-100">
+                                <span class="text-xs font-bold text-slate-700 block">Cooperativo</span>
+                                <span class="text-[8px] text-slate-400">Grupal</span>
+                            </div>
+                            <div class="bg-slate-50 p-3 rounded-xl text-center border border-slate-100">
+                                <span class="text-xs font-bold text-slate-700 block">Gamificación</span>
+                                <span class="text-[8px] text-slate-400">Juego</span>
+                            </div>
+                            <div class="bg-slate-50 p-3 rounded-xl text-center border border-slate-100">
+                                <span class="text-xs font-bold text-slate-700 block">ApS</span>
+                                <span class="text-[8px] text-slate-400">Servicio</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION: TEORÍA -->
+        <section id="teoria" class="tab-content space-y-8">
+            <div class="bg-white p-6 md:p-10 rounded-[2.5rem] shadow-sm border border-slate-100">
+                <div class="flex flex-col lg:flex-row justify-between items-start lg:items-center gap-6 mb-10">
+                    <div>
+                        <h2 class="text-3xl font-black text-slate-800 flex items-center gap-3">
+                            <i data-lucide="graduation-cap" class="text-blue-600 w-8 h-8"></i> Sesiones Teóricas
+                        </h2>
+                        <p class="text-slate-500 mt-2 font-medium">Planificación de contenidos para 3 sesiones de 55 minutos.</p>
+                    </div>
+                    <a href="https://nifunifol.com/" target="_blank" class="tool-btn gap-3 bg-amber-50 text-amber-700 px-6 py-4 rounded-2xl font-black border-4 border-amber-100 hover:bg-amber-100 shadow-xl shadow-amber-100/30 uppercase tracking-tight text-xs">
+                        <i data-lucide="external-link" class="w-5 h-5"></i> NI FU NI FOL
+                    </a>
+                </div>
+
+                <!-- DIAGRAMA DE GANTT INTERACTIVO -->
+                <div class="overflow-x-auto rounded-[2rem] border-4 border-slate-50 bg-slate-50/30 p-6 mb-10 shadow-inner">
+                    <div class="min-w-[900px]">
+                        <!-- Timeline Labels -->
+                        <div class="grid grid-cols-12 mb-6 border-b-2 border-slate-100 pb-3 text-[10px] font-black text-slate-400 uppercase tracking-[0.2em] text-center">
+                            <div class="col-span-2 text-left">Sesión Teórica</div>
+                            <div>Inicia</div><div>10'</div><div>20'</div><div>30'</div><div>40'</div><div>50'</div><div>Cierre</div>
+                            <div class="col-span-3">Foco de la sesión</div>
+                        </div>
+
+                        <!-- Sesión 1 -->
+                        <div class="grid grid-cols-12 items-center gap-6 mb-8">
+                            <div class="col-span-2 flex flex-col">
+                                <span class="font-black text-slate-700 text-xs">SESIÓN 1</span>
+                                <span class="text-[9px] text-blue-500 font-bold tracking-wider">Apartados 1 y 2</span>
+                            </div>
+                            <div class="col-span-7 relative h-10 bg-slate-100 rounded-xl overflow-hidden flex shadow-sm">
+                                <div class="w-[50%] gantt-bar bg-blue-500 hover:brightness-110 cursor-help" title="Jornada de Trabajo (25 min)">Jornada</div>
+                                <div class="w-[35%] gantt-bar bg-blue-400 border-l-2 border-white/30 hover:brightness-110 cursor-help" title="Descansos y Vacaciones (20 min)">Descansos</div>
+                                <div class="w-[15%] gantt-bar bg-blue-600 border-l-2 border-white/30 hover:brightness-110 cursor-help" title="Puesta en común (10 min)">Resumen</div>
+                            </div>
+                            <div class="col-span-3 flex gap-2">
+                                <span class="bg-white border-2 border-blue-50 px-2 py-1 rounded-lg text-[9px] font-black text-blue-700 shadow-sm">Cuadrantes</span>
+                            </div>
+                        </div>
+
+                        <!-- Sesión 2 -->
+                        <div class="grid grid-cols-12 items-center gap-6 mb-8">
+                            <div class="col-span-2 flex flex-col">
+                                <span class="font-black text-slate-700 text-xs">SESIÓN 2</span>
+                                <span class="text-[9px] text-emerald-500 font-bold tracking-wider">Apartados: 3, 4 y 5 </span>
+                            </div>
+                            <div class="col-span-7 relative h-10 bg-slate-100 rounded-xl overflow-hidden flex shadow-sm">
+                                <div class="w-[25%] gantt-bar bg-emerald-500 hover:brightness-110 cursor-help" title="Permisos Retribuidos (15 min)">Permisos</div>
+                                <div class="w-[45%] gantt-bar bg-emerald-600 border-l-2 border-white/30 hover:brightness-110 cursor-help" title="Contratos y Modalidades (25 min)">Contratos</div>
+                                <div class="w-[30%] gantt-bar bg-emerald-400 border-l-2 border-white/30 hover:brightness-110 cursor-help" title="Nuevos Entornos (15 min)">Entornos</div>
+                            </div>
+                            <div class="col-span-3 flex gap-2">
+                                <span class="bg-white border-2 border-emerald-50 px-2 py-1 rounded-lg text-[9px] font-black text-emerald-700 shadow-sm">Contratos SEPE</span>
+                            </div>
+                        </div>
+
+                        <!-- Sesión 3 -->
+                        <div class="grid grid-cols-12 items-center gap-6">
+                            <div class="col-span-2 flex flex-col">
+                                <span class="font-black text-slate-700 text-xs">SESIÓN 3</span>
+                                <span class="text-[9px] text-rose-500 font-bold tracking-wider">Apartados: 6 y 7</span>
+                            </div>
+                            <div class="col-span-7 relative h-10 bg-slate-100 rounded-xl overflow-hidden flex shadow-sm">
+                                <div class="w-[40%] gantt-bar bg-rose-500 hover:brightness-110 cursor-help" title="Salario: Conceptos (20 min)">Salario</div>
+                                <div class="w-[45%] gantt-bar bg-rose-600 border-l-2 border-white/30 hover:brightness-110 cursor-help" title="Estructura de Nómina (25 min)">La Nómina</div>
+                                <div class="w-[15%] gantt-bar bg-orange-500 border-l-2 border-white/30 hover:brightness-110 cursor-help" title="Cierre Kahoot (10 min)">Kahoot!</div>
+                            </div>
+                            <div class="col-span-3 flex gap-2">
+                                <span class="bg-white border-2 border-rose-50 px-2 py-1 rounded-lg text-[9px] font-black text-rose-700 shadow-sm">Nóminas reales</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- DETALLES ADICIONALES -->
+                <div class="grid md:grid-cols-2 gap-8">
+                    <div class="space-y-6">
+                        <div class="bg-blue-50/50 p-6 rounded-3xl border-2 border-blue-100">
+                            <h3 class="font-black text-blue-900 uppercase text-xs mb-3 tracking-widest flex items-center gap-2">
+                                <i data-lucide="brain" class="w-4 h-4"></i> Metodología de Aula
+                            </h3>
+                            <p class="text-sm text-slate-600 leading-relaxed italic">
+                                "Explicaciones guiadas y ejemplos contextualizados adaptando el ritmo a las necesidades del grupo."
+                            </p>
+                            <div class="grid grid-cols-2 gap-3 mt-4">
+                                <div class="flex items-center gap-2 text-xs font-bold text-slate-500">
+                                    <div class="w-2 h-2 bg-blue-400 rounded-full"></div> Lenguaje claro
+                                </div>
+                                <div class="flex items-center gap-2 text-xs font-bold text-slate-500">
+                                    <div class="w-2 h-2 bg-blue-400 rounded-full"></div> Apoyos visuales
+                                </div>
+                                <div class="flex items-center gap-2 text-xs font-bold text-slate-500">
+                                    <div class="w-2 h-2 bg-blue-400 rounded-full"></div> Gamificación
+                                </div>
+                                <div class="flex items-center gap-2 text-xs font-bold text-slate-500">
+                                    <div class="w-2 h-2 bg-blue-400 rounded-full"></div> Inclusión Real
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="bg-slate-900 text-white p-6 rounded-3xl shadow-2xl relative overflow-hidden">
+                            <div class="absolute top-0 right-0 p-4 opacity-10"><i data-lucide="layers" class="w-20 h-20"></i></div>
+                            <h3 class="font-black text-blue-400 uppercase text-xs mb-4 tracking-widest">Recursos Didácticos</h3>
+                            <ul class="grid grid-cols-2 gap-4 text-xs font-medium">
+                                <li class="flex items-center gap-3 bg-slate-800 p-2 rounded-xl border border-slate-700">
+                                    <i data-lucide="presentation" class="text-blue-400"></i> Presentaciones
+                                </li>
+                                <li class="flex items-center gap-3 bg-slate-800 p-2 rounded-xl border border-slate-700">
+                                    <i data-lucide="tablet" class="text-blue-400"></i> Pizarra Digital
+                                </li>
+                                <li class="flex items-center gap-3 bg-slate-800 p-2 rounded-xl border border-slate-700">
+                                    <i data-lucide="file-check" class="text-blue-400"></i> Documentos Reales
+                                </li>
+                                <li class="flex items-center gap-3 bg-slate-800 p-2 rounded-xl border border-slate-700">
+                                    <i data-lucide="smartphone" class="text-blue-400"></i> Kahoot (Móviles)
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="border-4 border-slate-50 p-8 rounded-[2rem] flex flex-col">
+                        <h3 class="font-black text-slate-800 uppercase text-xs mb-6 tracking-widest">Desglose por Sesión</h3>
+                        <div class="space-y-6 flex-grow">
+                            <div class="flex gap-4 items-start">
+                                <div class="bg-blue-100 text-blue-600 w-10 h-10 rounded-2xl flex items-center justify-center font-black shrink-0 shadow-sm italic">01</div>
+                                <p class="text-xs text-slate-600 leading-relaxed"><strong>TIEMPO:</strong> Jornada de trabajo y descansos (festivos y vacaciones). Iniciación a los elementos esenciales de regulación.</p>
+                            </div>
+                            <div class="flex gap-4 items-start">
+                                <div class="bg-emerald-100 text-emerald-600 w-10 h-10 rounded-2xl flex items-center justify-center font-black shrink-0 shadow-sm italic">02</div>
+                                <p class="text-xs text-slate-600 leading-relaxed"><strong>CONTRATO:</strong> Permisos retribuidos, modalidades de contrato y análisis de los nuevos entornos laborales actuales.</p>
+                            </div>
+                            <div class="flex gap-4 items-start">
+                                <div class="bg-rose-100 text-rose-600 w-10 h-10 rounded-2xl flex items-center justify-center font-black shrink-0 shadow-sm italic">03</div>
+                                <p class="text-xs text-slate-600 leading-relaxed"><strong>SALARIO:</strong> Estructura de la nómina. Herramientas para interpretar de forma básica un recibo de salarios oficial.</p>
+                            </div>
+                        </div>
+                        <div class="mt-8 pt-6 border-t border-slate-100">
+                            <p class="text-[10px] text-slate-400 font-bold uppercase tracking-widest text-center">Materiales disponibles en Ni Fu Ni Fol</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 2: ACTIVIDADES -->
+        <section id="actividades" class="tab-content space-y-8">
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- ACTIVIDAD 1 -->
+                <div class="bg-white rounded-3xl shadow-sm overflow-hidden border border-slate-100 flex flex-col group hover:shadow-md transition-shadow">
+                    <div class="bg-indigo-500 p-5 text-white">
+                        <span class="text-[10px] font-bold uppercase tracking-wider opacity-80 bg-indigo-600 px-2 py-0.5 rounded">Sesión 4</span>
+                        <h3 class="text-lg font-bold mt-2">Inclusión Laboral por Discapacidad</h3>
+                    </div>
+                    <div class="p-6 flex-grow space-y-4">
+                        <p class="text-sm text-slate-600 leading-relaxed">Investigación grupal guiada sobre Síndrome de Down, Discapacidad Auditiva, TEA y Movilidad Reducida.</p>
+                        <div class="space-y-3">
+                            <h4 class="font-bold text-xs uppercase text-slate-400 tracking-wider">Herramientas Digitales:</h4>
+                            <div class="flex flex-wrap gap-2">
+                                <a href="https://docs.google.com" target="_blank" class="tool-btn gap-1.5 bg-indigo-50 text-indigo-700 px-3 py-1.5 rounded-xl text-[10px] font-bold border border-indigo-100 shadow-sm">
+                                    <i data-lucide="file-text" class="w-3 h-3"></i> Google Docs
+                                </a>
+                                <a href="https://elparteaguas.com" target="_blank" class="tool-btn gap-1.5 bg-indigo-50 text-indigo-700 px-3 py-1.5 rounded-xl text-[10px] font-bold border border-indigo-100 shadow-sm">
+                                    <i data-lucide="external-link" class="w-3 h-3"></i> El Parteaguas
+                                </a>
+                                <a href="https://app-sorteos.com" target="_blank" class="tool-btn gap-1.5 bg-indigo-50 text-indigo-700 px-3 py-1.5 rounded-xl text-[10px] font-bold border border-indigo-100 shadow-sm">
+                                    <i data-lucide="gift" class="w-3 h-3"></i> AppSorteos
+                                </a>
+                                <a href="https://gemini.google.com" target="_blank" class="tool-btn gap-1.5 bg-indigo-50 text-indigo-700 px-3 py-1.5 rounded-xl text-[10px] font-bold border border-indigo-100 shadow-sm">
+                                    <i data-lucide="bot" class="w-3 h-3"></i> IA
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="p-4 bg-slate-50 border-t border-slate-100 flex justify-between items-center">
+                        <span class="text-sm font-bold text-indigo-600">Ponderación: 20%</span>
+                        <button onclick="toggleModal('modal-ficha')" class="text-xs bg-indigo-600 text-white px-4 py-2 rounded-xl font-semibold hover:bg-indigo-700 transition-colors">Ver Ficha</button>
+                    </div>
+                </div>
+
+                <!-- ACTIVIDAD 2 -->
+                <div class="bg-white rounded-3xl shadow-sm overflow-hidden border border-slate-100 flex flex-col group hover:shadow-md transition-shadow">
+                    <div class="bg-emerald-500 p-5 text-white">
+                        <span class="text-[10px] font-bold uppercase tracking-wider opacity-80 bg-emerald-600 px-2 py-0.5 rounded">Sesión 5</span>
+                        <h3 class="text-lg font-bold mt-2">Visita Técnica: SINPROMI</h3>
+                    </div>
+                    <div class="p-6 flex-grow space-y-4">
+                        <p class="text-sm text-slate-600 leading-relaxed">Aprendizaje Basado en la Experiencia (ABE). Visita a las oficinas para conocer el tránsito al empleo y el rol del integrador social.</p>
+                        <ul class="text-xs text-slate-500 space-y-2 mt-2">
+                            <li class="flex items-center gap-2 font-medium">
+                                <div class="w-1.5 h-1.5 bg-emerald-400 rounded-full"></div> Observación de perfiles
+                            </li>
+                            <li class="flex items-center gap-2 font-medium">
+                                <div class="w-1.5 h-1.5 bg-emerald-400 rounded-full"></div> Programas de empleabilidad
+                            </li>
+                            <li class="flex items-center gap-2 font-medium">
+                                <div class="w-1.5 h-1.5 bg-emerald-400 rounded-full"></div> Estrategias de acompañamiento
+                            </li>
+                        </ul>
+                    </div>
+                    <div class="p-4 bg-slate-50 border-t border-slate-100">
+                        <span class="text-sm font-bold text-emerald-600">Ponderación: 10% (Asistencia)</span>
+                    </div>
+                </div>
+
+                <!-- ACTIVIDAD 3 -->
+<div class="bg-white rounded-3xl shadow-sm overflow-hidden border border-slate-100 flex flex-col group hover:shadow-md transition-shadow">
+    
+    <div class="bg-rose-500 p-5 text-white">
+        <span class="text-[10px] font-bold uppercase tracking-wider opacity-80 bg-rose-600 px-2 py-0.5 rounded">Sesiones 6-9</span>
+        <h3 class="text-lg font-bold mt-2">Intervención Aula Enclave</h3>
+    </div>
+     
+    <div class="p-6 flex-grow space-y-4">
+        <p class="text-sm text-slate-600 leading-relaxed">
+            Aprendizaje Servicio (ApS). Diseño y ejecución de talleres socioeducativos para alumnos con discapacidad del centro.
+        </p>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2">
+            <button onclick="openModal('modalIntervencion')" 
+                class="w-full flex items-center justify-center gap-2 bg-rose-100 hover:bg-rose-200 text-rose-800 text-xs font-bold py-2.5 px-4 rounded-xl transition border border-rose-200 shadow-sm">
+                <i data-lucide="users" class="w-4 h-4"></i>
+                Ver grupos
+            </button>
+
+            <button onclick="openModal('modalGantt')" 
+                class="w-full flex items-center justify-center gap-2 bg-rose-500 hover:bg-rose-600 text-white text-xs font-bold py-2.5 px-4 rounded-xl transition shadow">
+                <i data-lucide="calendar-days" class="w-4 h-4"></i>
+                Ver planificación
+            </button>
+        </div>
+
+        <div class="space-y-3 pt-3 border-t border-slate-100">
+            <h4 class="font-bold text-xs uppercase text-slate-400 tracking-wider">Herramientas Digitales:</h4>
+            <div class="flex flex-wrap gap-2">
+                <a href="https://docs.google.com" target="_blank" class="tool-btn gap-1.5 bg-rose-50 text-rose-700 px-3 py-1.5 rounded-xl text-[10px] font-bold border border-rose-100 shadow-sm">
+                    <i data-lucide="file-text" class="w-3 h-3"></i> Google Docs
+                </a>
+                <a href="https://www3.gobiernodecanarias.org/medusa/evagd/" target="_blank" class="tool-btn gap-1.5 bg-rose-50 text-rose-700 px-3 py-1.5 rounded-xl text-[10px] font-bold border border-rose-100 shadow-sm">
+                    <i data-lucide="monitor" class="w-3 h-3"></i> Aula Virtual
+                </a>
+                <a href="https://gemini.google.com" target="_blank" class="tool-btn gap-1.5 bg-rose-50 text-rose-700 px-3 py-1.5 rounded-xl text-[10px] font-bold border border-rose-100 shadow-sm">
+                    <i data-lucide="bot" class="w-3 h-3"></i> IA
+                </a>
+                <a href="https://www.kaizena.com" target="_blank" class="tool-btn gap-1.5 bg-rose-50 text-rose-700 px-3 py-1.5 rounded-xl text-[10px] font-bold border border-rose-100 shadow-sm">
+                    <i data-lucide="message-square" class="w-3 h-3"></i> Kaizena
+                </a>
+            </div>
+        </div>
+    </div>
+    
+    <div class="p-4 bg-slate-50 border-t border-slate-100">
+        <span class="text-sm font-bold text-rose-600">Ponderación Final: 70%</span>
+    </div>
+</div>
+
+
+<div id="modalIntervencion" class="fixed inset-0 bg-black/50 hidden items-center justify-center z-50 p-4 transition-opacity duration-300 backdrop-blur-sm" onclick="closeModalOnBackdrop(event, 'modalIntervencion')">
+    <div class="bg-white rounded-3xl p-8 w-full max-w-lg shadow-xl relative animate-fadeInUp">
+        <button onclick="closeModal('modalIntervencion')" class="absolute top-5 right-5 text-gray-400 hover:text-black transition-colors">✕</button>
+        <h3 class="text-2xl font-black mb-6 text-center text-slate-800">Intervenciones por grupo</h3>
+        <div class="grid grid-cols-2 gap-5 text-center text-xs font-semibold">
+            <div class="bg-blue-50 p-4 rounded-2xl border border-blue-100 shadow-inner">
+                <i data-lucide="users" class="mx-auto mb-2 w-6 h-6 text-blue-600"></i>
+                <p class="font-bold text-blue-900">Grupo 1</p>
+                <p class="text-[11px] text-blue-700 opacity-80">Síndrome de Down</p>
+                <p class="mt-2 text-sm text-blue-950 font-bold">Entrevistas</p>
+            </div>
+            <div class="bg-yellow-50 p-4 rounded-2xl border border-yellow-100 shadow-inner">
+                <i data-lucide="ear" class="mx-auto mb-2 w-6 h-6 text-yellow-600"></i>
+                <p class="font-bold text-yellow-900">Grupo 2</p>
+                <p class="text-[11px] text-yellow-700 opacity-80">Auditiva</p>
+                <p class="mt-2 text-sm text-yellow-950 font-bold">Habilidades sociales</p>
+            </div>
+            <div class="bg-green-50 p-4 rounded-2xl border border-green-100 shadow-inner">
+                <i data-lucide="brain" class="mx-auto mb-2 w-6 h-6 text-green-600"></i>
+                <p class="font-bold text-green-900">Grupo 3</p>
+                <p class="text-[11px] text-green-700 opacity-80">TEA</p>
+                <p class="mt-2 text-sm text-green-950 font-bold">Derechos laborales</p>
+            </div>
+            <div class="bg-purple-50 p-4 rounded-2xl border border-purple-100 shadow-inner">
+                <i data-lucide="accessibility" class="mx-auto mb-2 w-6 h-6 text-purple-600"></i>
+                <p class="font-bold text-purple-900">Grupo 4</p>
+                <p class="text-[11px] text-purple-700 opacity-80">Movilidad Reducida</p>
+                <p class="mt-2 text-sm text-purple-950 font-bold">Role-playing</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+<div id="modalGantt" class="fixed inset-0 bg-black/50 hidden items-center justify-center z-50 p-4 transition-opacity duration-300 backdrop-blur-sm" onclick="closeModalOnBackdrop(event, 'modalGantt')">
+    <div class="bg-white rounded-3xl p-8 w-full max-w-2xl shadow-xl relative animate-fadeInUp">
+        
+        <button onclick="closeModal('modalGantt')" class="absolute top-5 right-5 text-gray-400 hover:text-black transition-colors">
+            ✕
+        </button>
+
+        <div class="flex items-center gap-4 mb-8 border-b border-slate-100 pb-5">
+            <div class="p-3 bg-rose-100 text-rose-600 rounded-2xl">
+                <i data-lucide="calendar-days" class="w-8 h-8"></i>
+            </div>
+            <div>
+                <h3 class="text-2xl font-black text-slate-800">Planificación de la Intervención</h3>
+                <p class="text-sm text-slate-500 font-medium mt-1">Diagrama de Gantt: Sesiones 6 a 9</p>
+            </div>
+        </div>
+
+        <div class="space-y-6">
+            
+            <div class="grid grid-cols-[150px_1fr_1fr_1fr_1fr] gap-2 text-center border-b border-slate-100 pb-3">
+                <div class="text-left text-xs font-bold text-slate-400 uppercase tracking-wider">Fase / Tarea</div>
+                <div class="bg-slate-100 rounded-lg p-2 text-sm font-bold text-slate-700 border border-slate-200">S6</div>
+                <div class="bg-slate-100 rounded-lg p-2 text-sm font-bold text-slate-700 border border-slate-200">S7</div>
+                <div class="bg-rose-100 rounded-lg p-2 text-sm font-bold text-rose-800 border border-rose-200">S8 🔥</div>
+                <div class="bg-rose-100 rounded-lg p-2 text-sm font-bold text-rose-800 border border-rose-200">S9 🔥</div>
+            </div>
+
+            <div class="grid grid-cols-[150px_1fr] gap-2 items-center group">
+                <div class="pr-3 text-sm font-semibold text-slate-700 leading-tight">Diseño, Materiales y Ensayo</div>
+                <div class="relative h-10 bg-slate-50 rounded-xl border border-slate-100 overflow-hidden">
+                    <div class="absolute inset-y-0 left-0 w-1/2 bg-slate-500 rounded-l-xl group-hover:bg-slate-600 transition-colors flex items-center justify-center border-r-2 border-white/50">
+                        <span class="text-[10px] text-white font-bold uppercase tracking-wider">Preparación</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-[150px_1fr] gap-2 items-center group pt-2 border-t border-slate-100">
+                <div class="pr-3 text-sm font-semibold text-rose-900 leading-tight">Puesta en práctica (Aula Enclave)</div>
+                <div class="relative h-10 bg-rose-50 rounded-xl border border-rose-100 overflow-hidden">
+                    <div class="absolute inset-y-0 right-0 w-1/2 bg-rose-500 rounded-r-xl group-hover:bg-rose-600 transition-colors flex items-center justify-center border-l-2 border-white/50">
+                        <span class="text-[10px] text-white font-bold uppercase tracking-wider">Ejecución</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="bg-slate-50 p-5 rounded-2xl border border-slate-100 mt-8 flex items-start gap-4 shadow-inner">
+                <i data-lucide="info" class="w-10 h-10 text-slate-400 shrink-0 mt-1"></i>
+                <div class="space-y-2">
+                    <p class="text-sm text-slate-700 leading-relaxed">
+                        <strong class="text-slate-900">Sesiones 6 y 7:</strong> Dedicadas exclusivamente al diseño de la intervención socioeducativa, elaboración de materiales y ensayo general en el aula.
+                    </p>
+                    <p class="text-sm text-slate-700 leading-relaxed pt-1 border-t border-slate-200">
+                        <strong class="text-rose-700">Sesiones 8 y 9 (Ejecución):</strong> Cada grupo dispondrá de <strong class="text-rose-800 bg-rose-100 px-1.5 py-0.5 rounded">20 minutos</strong> para desarrollar su actividad directamente con el alumnado del Aula Enclave.
+                    </p>
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+</div>
+
+
+<script>
+    // Función genérica para abrir cualquier modal por ID
+    function openModal(modalId) {
+        const modal = document.getElementById(modalId);
+        if (modal) {
+            modal.classList.remove("hidden");
+            modal.classList.add("flex");
+            // Aseguramos que el body no haga scroll de fondo
+            document.body.classList.add("overflow-hidden");
+            
+            // 🔥 Importante: Re-renderizar iconos dentro del modal abierto
+            lucide.createIcons(); 
+        }
+    }
+
+    // Función genérica para cerrar cualquier modal por ID
+    function closeModal(modalId) {
+        const modal = document.getElementById(modalId);
+        if (modal) {
+            modal.classList.add("hidden");
+            modal.classList.remove("flex");
+            // Restauramos el scroll del body
+            document.body.classList.remove("overflow-hidden");
+        }
+    }
+
+    // Función para cerrar el modal al hacer clic fuera del contenido
+    function closeModalOnBackdrop(event, modalId) {
+        // Si el clic fue en el backdrop (el div del ID), no en el contenido
+        if (event.target.id === modalId) {
+            closeModal(modalId);
+        }
+    }
+
+    // Cerrar modales con la tecla ESC
+    document.addEventListener('keydown', function(event) {
+        if (event.key === 'Escape') {
+            const openModals = document.querySelectorAll('.fixed.flex');
+            openModals.forEach(modal => closeModal(modal.id));
+        }
+    });
+</script>
+
+<style>
+@keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+.animate-fadeInUp {
+    animation: fadeInUp 0.4s ease-out forwards;
+}
+</style>
+            </div>
+        </section>
+ <!-- SECTION 3: LABORATORIO INTERACTIVO MEJORADO -->
+        <section id="intervenciones" class="tab-content space-y-8">
+            <div class="bg-white p-6 md:p-10 rounded-[2.5rem] shadow-sm border border-slate-100 overflow-hidden">
+                <div class="text-center max-w-2xl mx-auto mb-8">
+                    <span class="bg-blue-100 text-blue-700 text-[10px] font-black uppercase px-4 py-1 rounded-full tracking-widest flex items-center gap-2 w-fit mx-auto">
+                        <i data-lucide="accessibility" class="w-3 h-3"></i> Interacciones
+                    </span>
+                    <h2 class="text-3xl font-bold text-slate-800 mt-4 mb-2 text-center">Simulador de Derechos</h2>
+                    <p class="text-slate-500 text-sm">Aprende sobre el trabajo paso a paso con pictogramas claros.</p>
+                </div>
+
+                <div class="grid lg:grid-cols-12 gap-6 items-stretch">
+                    <!-- Selector de Escenarios -->
+                    <div class="lg:col-span-4 flex flex-col gap-3">
+                        <h4 class="text-[10px] font-black uppercase text-slate-400 tracking-widest mb-2">1. Elige un tema:</h4>
+                        
+                        <button onclick="startScenario('contrato')" id="btn-sc-contrato" class="w-full flex items-center gap-4 p-4 rounded-3xl border-4 border-slate-100 bg-white hover:bg-blue-50 transition-all text-left">
+                            <div class="bg-blue-600 p-3 rounded-2xl text-white shadow-md"><i data-lucide="file-signature"></i></div>
+                            <span class="font-bold text-slate-800 uppercase text-xs tracking-wide">El Contrato</span>
+                        </button>
+
+                        <button onclick="startScenario('salario')" id="btn-sc-salario" class="w-full flex items-center gap-4 p-4 rounded-3xl border-4 border-slate-100 bg-white hover:bg-emerald-50 transition-all text-left">
+                            <div class="bg-emerald-600 p-3 rounded-2xl text-white shadow-md"><i data-lucide="coins"></i></div>
+                            <span class="font-bold text-slate-800 uppercase text-xs tracking-wide">El Salario</span>
+                        </button>
+
+                        <button onclick="startScenario('descanso')" id="btn-sc-descanso" class="w-full flex items-center gap-4 p-4 rounded-3xl border-4 border-slate-100 bg-white hover:bg-orange-50 transition-all text-left">
+                            <div class="bg-orange-600 p-3 rounded-2xl text-white shadow-md"><i data-lucide="coffee"></i></div>
+                            <span class="font-bold text-slate-800 uppercase text-xs tracking-wide">El Descanso</span>
+                        </button>
+
+                        <button onclick="startScenario('justicia')" id="btn-sc-justicia" class="w-full flex items-center gap-4 p-4 rounded-3xl border-4 border-slate-100 bg-white hover:bg-rose-50 transition-all text-left">
+                            <div class="bg-rose-600 p-3 rounded-2xl text-white shadow-md"><i data-lucide="shield-alert"></i></div>
+                            <span class="font-bold text-slate-800 uppercase text-xs tracking-wide">Pedir Ayuda</span>
+                        </button>
+
+                        <div class="mt-auto p-4 bg-slate-50 rounded-2xl border-2 border-slate-100">
+                             <div id="sc-progress-bar" class="flex gap-1.5 justify-center mb-2">
+                                <!-- Dots -->
+                             </div>
+                             <p class="text-[10px] text-center font-bold text-slate-400 uppercase tracking-tighter">Progreso del aprendizaje</p>
+                        </div>
+                    </div>
+
+                    <!-- Chat y Apoyo Visual -->
+                    <div class="lg:col-span-8 bg-slate-50 rounded-[2.5rem] border-4 border-slate-100 flex flex-col h-[600px] relative overflow-hidden">
+                        
+                        <!-- Pantalla Inicial -->
+                        <div id="sc-welcome" class="flex flex-col items-center justify-center flex-grow p-10 text-center space-y-6">
+                            <div class="bg-white p-8 rounded-full shadow-lg border-2 border-slate-100">
+                                <i data-lucide="hand" class="w-12 h-12 text-blue-500 animate-bounce"></i>
+                            </div>
+                            <h3 class="text-xl font-black text-slate-800 uppercase">Pulsa un botón para empezar</h3>
+                        </div>
+
+                        <!-- Pantalla de Escenario Activo -->
+                        <div id="sc-active" class="hidden flex-col h-full">
+                            <!-- Visual Support Header (Pictogramas con etiquetas) -->
+                            <div id="sc-visual-support" class="p-6 bg-white border-b-4 border-slate-100 flex justify-center gap-4 md:gap-8 items-center min-h-[160px]">
+                                <!-- Dinámico -->
+                            </div>
+
+                            <!-- Chat Area (Persistente) -->
+                            <div id="sc-chat-area" class="flex-grow p-6 space-y-4 overflow-y-auto bg-slate-100/50">
+                                <!-- Dinámico -->
+                            </div>
+
+                            <!-- User Actions -->
+                            <div id="sc-actions" class="p-6 bg-white border-t-4 border-slate-100 flex justify-between items-center gap-4">
+                                <button onclick="resetScenario()" class="bg-slate-200 text-slate-600 px-4 py-3 rounded-2xl text-xs font-black hover:bg-slate-300 transition-all uppercase tracking-tighter flex items-center gap-2">
+                                    <i data-lucide="rotate-ccw" class="w-4 h-4 text-slate-500"></i> REINICIAR
+                                </button>
+                                <div id="action-buttons-container" class="flex gap-3">
+                                    <!-- Dinámico -->
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 4: EVALUACIÓN (VISUAL UPDATE) -->
+        <section id="evaluacion" class="tab-content space-y-8">
+    <div class="grid lg:grid-cols-3 gap-8">
+        <div class="bg-white p-10 rounded-[2.5rem] shadow-sm border border-slate-100 flex flex-col items-center text-center">
+            <h3 class="font-black text-slate-800 uppercase text-sm tracking-widest mb-8">Peso en el Módulo (IPE I)</h3>
+            
+            <div class="relative w-56 h-56 mb-8">
+                <svg viewBox="0 0 36 36" class="w-full h-full circle-chart">
+                    <path class="text-slate-100" stroke-width="2.5" stroke="currentColor" fill="none" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" />
+                    <path class="text-blue-600" stroke-width="3.5" stroke-dasharray="10, 100" stroke-linecap="round" stroke="currentColor" fill="none" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" />
+                </svg>
+                <div class="absolute inset-0 flex flex-col items-center justify-center">
+                    <span class="text-5xl font-black text-slate-800 leading-none">10%</span>
+                    <span class="text-xs font-bold text-slate-400 uppercase mt-2 tracking-tighter">1 Punto Total</span>
+                </div>
+            </div>
+            <p class="text-sm text-slate-500 font-medium px-4">RA 3: Análisis de las condiciones de trabajo y seguridad social.</p>
+        </div>
+
+        <div class="lg:col-span-2 bg-white p-10 rounded-[2.5rem] shadow-sm border border-slate-100">
+            <h3 class="font-black text-slate-800 uppercase text-sm tracking-widest mb-10">Distribución de la Unidad de Trabajo (100%)</h3>
+            
+            <div class="grid md:grid-cols-2 gap-12">
+                <div class="flex flex-col items-center gap-6 bg-rose-50/50 p-8 rounded-[2rem] border border-rose-100 text-center">
+                    <div class="relative w-32 h-32 shrink-0">
+                        <svg viewBox="0 0 36 36" class="w-full h-full circle-chart">
+                            <path class="text-rose-100" stroke-width="4" stroke="currentColor" fill="none" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" />
+                            <path class="text-rose-500" stroke-width="5" stroke-dasharray="70, 100" stroke-linecap="round" stroke="currentColor" fill="none" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" />
+                        </svg>
+                        <div class="absolute inset-0 flex items-center justify-center">
+                            <span class="text-2xl font-black text-rose-700">70%</span>
+                        </div>
+                    </div>
+                    <div class="w-full space-y-4">
+                        <h4 class="text-sm font-black text-rose-800 uppercase tracking-tight">Actividad 3: Intervención</h4>
+                        <div class="space-y-3">
+                            <div>
+                                <div class="flex justify-between text-xs font-bold text-rose-600 mb-1.5 uppercase"><span>Ejecución Aula Enclave</span><span>40%</span></div>
+                                <div class="h-2 bg-rose-100 rounded-full overflow-hidden"><div class="h-full bg-rose-500 w-[40%]"></div></div>
+                            </div>
+                            <div>
+                                <div class="flex justify-between text-xs font-bold text-rose-600 mb-1.5 uppercase"><span>Portafolio Reflexivo</span><span>30%</span></div>
+                                <div class="h-2 bg-rose-100 rounded-full overflow-hidden"><div class="h-full bg-rose-400 w-[30%]"></div></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="flex flex-col justify-center gap-6">
+                    <div class="bg-indigo-50/50 p-6 rounded-[2rem] border border-indigo-100 flex items-center gap-6 shadow-sm">
+                        <div class="w-16 h-16 bg-indigo-600 rounded-2xl shrink-0 flex items-center justify-center text-white font-black text-lg shadow-md">20%</div>
+                        <div>
+                            <h4 class="text-xs font-black text-indigo-800 uppercase tracking-tight">Actividad 1</h4>
+                            <p class="text-sm text-indigo-600 font-bold">Ficha de Inclusión Laboral</p>
+                        </div>
+                    </div>
+                    
+                    <div class="bg-emerald-50/50 p-6 rounded-[2rem] border border-emerald-100 flex items-center gap-6 shadow-sm">
+                        <div class="w-16 h-16 bg-emerald-600 rounded-2xl shrink-0 flex items-center justify-center text-white font-black text-lg shadow-md">10%</div>
+                        <div>
+                            <h4 class="text-xs font-black text-emerald-800 uppercase tracking-tight">Actividad 2</h4>
+                            <p class="text-sm text-emerald-600 font-bold">Asistencia Técnica SINPROMI</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+    </main>
+
+    <!-- MODAL: FICHA ACTIVIDAD 1 -->
+    <div id="modal-ficha" class="fixed inset-0 bg-slate-900/60 backdrop-blur-md z-[100] hidden flex items-center justify-center p-4">
+        <div class="bg-white rounded-[2rem] w-full max-w-2xl max-h-[90vh] overflow-hidden shadow-2xl flex flex-col">
+            <div class="p-6 border-b bg-white flex justify-between items-center">
+                <div class="flex items-center gap-3">
+                    <div class="bg-indigo-100 p-2 rounded-xl text-indigo-600">
+                        <i data-lucide="file-text"></i>
+                    </div>
+                    <h3 class="text-xl font-bold">Ficha de Trabajo: Actividad 1</h3>
+                </div>
+                <button onclick="toggleModal('modal-ficha')" class="p-2 hover:bg-slate-100 rounded-full transition-colors text-slate-400 hover:text-slate-600">
+                    <i data-lucide="x"></i>
+                </button>
+            </div>
+            <div class="p-8 overflow-y-auto space-y-8">
+                <div class="p-5 bg-indigo-50 rounded-2xl border border-indigo-100">
+                    <p class="text-sm font-bold text-indigo-800 italic leading-relaxed">
+                        "Estudio comparativo de la inclusión laboral según tipologías de discapacidad en el marco de la Agenda 2030."
+                    </p>
+                </div>
+                
+                <div class="space-y-4">
+                    <h4 class="font-bold border-b border-slate-100 pb-2 text-slate-800 flex items-center gap-2">
+                        <i data-lucide="search" class="w-4 h-4 text-indigo-500"></i> 1. Análisis de Condiciones
+                    </h4>
+                    <p class="text-xs text-slate-500">Los grupos deberán investigar según su categoría asignada:</p>
+                    <div class="grid grid-cols-2 gap-4">
+                        <div class="p-3 bg-slate-50 rounded-xl">
+                            <span class="text-[10px] font-bold text-slate-400 block uppercase">Jornada</span>
+                            <span class="text-xs font-medium">Adaptaciones horarias y flexibilidad.</span>
+                        </div>
+                        <div class="p-3 bg-slate-50 rounded-xl">
+                            <span class="text-[10px] font-bold text-slate-400 block uppercase">Contratos</span>
+                            <span class="text-xs font-medium">Bonificaciones y fomento al empleo.</span>
+                        </div>
+                        <div class="p-3 bg-slate-50 rounded-xl">
+                            <span class="text-[10px] font-bold text-slate-400 block uppercase">Salario</span>
+                            <span class="text-xs font-medium">Mínimo interprofesional y ayudas.</span>
+                        </div>
+                        <div class="p-3 bg-slate-50 rounded-xl">
+                            <span class="text-[10px] font-bold text-slate-400 block uppercase">Permisos</span>
+                            <span class="text-xs font-medium">Permisos por terapias o rehabilitación.</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="space-y-4">
+                    <h4 class="font-bold border-b border-slate-100 pb-2 text-slate-800 flex items-center gap-2">
+                        <i data-lucide="layout" class="w-4 h-4 text-indigo-500"></i> 2. Adaptaciones del Entorno
+                    </h4>
+                    <p class="text-sm text-slate-600">Ejemplificación de un puesto de trabajo ideal adaptado (Apoyos visuales, accesibilidad física, tecnología de apoyo).</p>
+                </div>
+
+                <div class="space-y-4">
+                    <h4 class="font-bold border-b border-slate-100 pb-2 text-slate-800 flex items-center gap-2">
+                        <i data-lucide="heart" class="w-4 h-4 text-indigo-500"></i> 3. Reflexión Crítica
+                    </h4>
+                    <p class="text-sm text-slate-600">¿Cómo contribuye la inserción laboral de este colectivo a reducir la desigualdad real en el entorno del IES La Laboral?</p>
+                </div>
+            </div>
+            <div class="p-6 border-t bg-slate-50 flex justify-end">
+                <button onclick="toggleModal('modal-ficha')" class="bg-indigo-600 text-white px-6 py-2 rounded-xl font-bold hover:bg-indigo-700">Cerrar Ficha</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-white border-t py-12 mt-auto">
+        <div class="max-w-7xl mx-auto px-4 text-center">
+            <p class="text-slate-400 text-[10px] font-bold uppercase tracking-[0.2em] mb-4">Grupo 1 - Innovación Docente IPE</p>
+            <p class="text-slate-400 text-[10px]">IES La Laboral de La Laguna © 2024</p>
+        </div>
+    </footer>
+
+    <script>
+        // --- BASE LOGIC ---
+        lucide.createIcons();
+
+        function showTab(tabId) {
+            // Hide all tab contents
+            document.querySelectorAll('.tab-content').forEach(content => {
+                content.classList.remove('active');
+            });
+            
+            // Remove active style from all tab buttons
+            document.querySelectorAll('.tab-btn').forEach(btn => {
+                btn.classList.remove('active-tab');
+            });
+            
+            // Show the selected tab content
+            const activeSection = document.getElementById(tabId);
+            if (activeSection) {
+                activeSection.classList.add('active');
+            }
+            
+            // Highlight the active tab button
+            const activeBtn = document.getElementById('tab-' + tabId);
+            if (activeBtn) {
+                activeBtn.classList.add('active-tab');
+            }
+            
+            // Refresh icons
+            lucide.createIcons();
+            
+            // Smooth scroll to top
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function toggleModal(id) {
+            const m = document.getElementById(id);
+            m.classList.toggle('hidden');
+            document.body.style.overflow = m.classList.contains('hidden') ? 'auto' : 'hidden';
+        }
+
+        // --- INTERACTIVE LABORATORY LOGIC (TEA+ PERSISTENT CHAT) ---
+        const ICONS = {
+            contrato: "file-text",
+            firma: "pen",
+            trabajo: "briefcase",
+            horario: "clock",
+            dinero: "wallet",
+            banco: "building",
+            tarjeta: "credit-card",
+            derecho: "shield-check",
+            descanso: "coffee",
+            cansado: "battery-low",
+            vacaciones: "palmtree",
+            casa: "home",
+            problema: "alert-triangle",
+            ayuda: "life-buoy",
+            apoyo: "heart",
+            familia: "users",
+            persona: "user",
+            correcto: "check-circle",
+            documento: "file-minus",      // Para la nómina o papeles sueltos
+    carpeta: "folder-kanban",    // Para "guardar una copia"
+    seguridad: "lock",           // Para el concepto de "estar seguro"
+    lupa: "search",              // Para "revisar" el contrato o la nómina
+    school: "school",            // Para el IES La Laboral
+    comunicacion: "message-circle", // Para "hablar con alguien"
+    telefono: "phone-call",      // Para "avisar" o llamar por ayuda
+    pregunta: "help-circle",     // Para cuando el alumno tiene una duda
+    lapiz: "pencil-line",        // Para la acción de escribir/marcar
+    reloj: "timer",              // Para los "15 minutos" de descanso
+    comida: "utensils",          // Para el tiempo de "merendar"
+    calendario: "calendar-days", // Para "una vez al mes" o "vacaciones"
+    sonrisa: "smile",            // Para sentirse "tranquilo"
+    nervioso: "frown",           // Para cuando el jefe se enfada
+    triste: "cloud-rain",        // Para el miedo o la tristeza
+    valiente: "zap",             // Para la fuerza/valentía de pedir ayuda
+    respeto: "handshake",        // Para el trato justo entre personas
+    parar: "hand",               // Para el "¡No!" a los gritos o insultos
+    equipo: "users-2"            // Para sentirse "protegido" por el grupo
+        };
+      
+        const scenarios = {
+            contrato: [
+                {
+                   text: "Docente: ¡Hola! Qué alegría empezar hoy. Para que todo sea legal y seguro, lo primero es el contrato.",
+                    visuals: [{icon: ICONS.contrato, label: "Contrato"}, {icon: ICONS.persona, label: "Trabajador"}],
+                    options: [{ text: "Siguiente", next: 1 }]
+                },
+                {
+                    text: "Alumno: ¿Es un papel?.",
+                    visuals: [{icon: ICONS.contrato, label: "CONTRATO"}, {icon: ICONS.correcto, label: "HECHO"}],
+                    options: [{ text: "Siguiente", next: 2 }]
+                },
+                {
+                    text: "Docente: Si, un papel donde la empresa y tú os ponéis de acuerdo. Dice qué harás, en que horario y cuánto ganarás.",
+                    visuals: [{icon: ICONS.trabajo, label: "TRABAJO"}, {icon: ICONS.horario, label: "HORARIO"}, {icon: ICONS.dinero, label: "DINERO"}],
+                    options: [{ text: "Siguiente", next: 3}]
+                },
+                {
+                    text: "Alumno: ¿Solo lo tengo que leer y ya está?.",
+                    visuals: [{icon: ICONS.lupa, label: "LEER"}, {icon: ICONS.correcto, label: "HECHO"}],
+                    options: [{ text: "Siguiente", next: 4 }]
+                },
+                {
+                    text: "Docente: No, necesitas firmar. Así confirmas que estás de acuerdo. Guarda una copia para ti",
+                    visuals: [{icon: ICONS.firma, label: "FIRMA"}, {icon: ICONS.carpeta, label: "GUARDAR"}],
+                    options: [{ text: "Siguiente", next: 5}]
+                },
+                {
+                    text: "Alumno: Entiendo, gracias.",
+                    visuals: [{icon: ICONS.correcto, label: "HECHO"}, {icon: ICONS.carpeta, label: "GUARDAR"}],
+                    options: [{ text: "Siguiente", next: -1 }]
+                }
+            ],
+            salario: [
+      {
+            text: "Docente: Por tu esfuerzo y tu tiempo vas a recibir dinero. Eso es tu salario.",
+            visuals: [{icon: ICONS.trabajo, label: "ESFUERZO"}, {icon: ICONS.dinero, label: "SALARIO"}],
+            options: [{ text: "Siguiente", next: 1 }]
+        },
+        {
+            text: "Docente: Normalmente se paga una vez al mes, entre el día 1 y el 5. Va directo a tu cuenta del banco.",
+            visuals: [{icon: ICONS.calendario, label: "CADA MES"}, {icon: ICONS.banco, label: "BANCO"}],
+            options: [{ text: "Siguiente", next: 2 }]
+        },
+        {
+            text: "Alumno: ¿Aunque solo trabaje 2 horitas?",
+            visuals: [{icon: ICONS.pregunta, label: "DUDA"}, {icon: ICONS.horario, label: "TIEMPO"}],
+            options: [{ text: "Siguiente", next: 3 }]
+        },
+       {
+            text: "Docente: Sí, es una obligación  de la empresa y un derecho tuyo.",
+            visuals: [{icon: ICONS.dinero, label: "SALARIO"}, {icon: ICONS.derecho, label: "DERECHO"}],
+            options: [{ text: "Siguiente", next: 4 }]
+        },
+         {
+            text: "Alumno: ¿Cómo sé que la cantidad de dinero está bien? ",
+            visuals: [{icon: ICONS.pregunta, label: "DUDA"}, {icon: ICONS.dinero, label: "SALARIO"}],
+            options: [{ text: "Siguiente", next: 5 }]
+        },
+        {
+            text: "Docente: Cada mes te darán un papel llamado Nómina. Ahí puedes ver todo el detalle.",
+            visuals: [{icon: ICONS.documento, label: "NÓMINA"}, {icon: ICONS.lupa, label: "REVISAR"}],
+            options: [{ text: "Siguiente", next: 6}]
+        },
+        {
+            text: "Docente: Si tienes dudas con los números, ven a verme y lo revisamos juntos.",
+            visuals: [{icon: ICONS.equipo, label: "JUNTOS"}, {icon: ICONS.lupa, label: "REVISAR"}],
+            options: [{ text: "Siguiente", next: -1 }]
+        }
+            ],
+     descanso: [
+                        {
+            text: "Docente: Para trabajar bien y no ponerse enfermo, el cuerpo y la mente deben descansar.",
+            visuals: [{icon: ICONS.sonrisa, label: "SALUD"}, {icon: ICONS.descanso, label: "PARAR"}],
+            options: [{ text: "¿Tengo descansos hoy?", next: 1 }]
+        },
+        {
+            text: "Alumno: ¿Puedo descansar en el trbajo? ¿Qué pasa si me pillan?.",
+            visuals: [{icon: ICONS.casa, label: "CASA"}, {icon: ICONS.familia, label: "TIEMPO LIBRE"}],
+            options: [{ text: "Siguiente", next: 2 }]
+        },
+        {
+            text: "Docente: ¡Claro! Si trabajas más de 6 horas, tienes derecho a 15 minutos para merendar o estirarte. Es tu derecho.",
+            visuals: [{icon: ICONS.reloj, label: "15 MINUTOS"}, {icon: ICONS.comida, label: "MERIENDA"}],
+            options: [{ text: "Siguiente", next: 3 }]
+        },
+        {
+            text: "Alumno: Vale! Me gustaría trabajar, pero también me gusta estar en casa con mi familia.",
+            visuals: [{icon: ICONS.casa, label: "CASA"}, {icon: ICONS.familia, label: "TIEMPO LIBRE"}],
+            options: [{ text: "Siguiente", next: 4 }]
+        },
+        {
+            text: "Docente: Dependiendo de tu horario podrás descansar por ejemplo los fines de semana, además de las vacaciones.",
+            visuals: [{icon: ICONS.vacaciones, label: "PLAYA"}, {icon: ICONS.calendario, label: "VACACIONES"}],
+            options: [{ text: "Siguiente", next: 5 }]
+        },
+        {
+            text: "Alumno: Pero si no trabajo en las vaciones no me pagarán ¿no?",
+            visuals: [{icon: ICONS.casa, label: "CASA"}, {icon: ICONS.familia, label: "TIEMPO LIBRE"}],
+            options: [{ text: "Siguiente", next: 6 }]
+        },
+        {
+            text: "Docente: Sí. Aunque estés de vacaciones o descansando, sigues cobrando tu salario igual.",
+            visuals: [{icon: ICONS.dinero, label: "COBRAR"}, {icon: ICONS.sonrisa, label: "TRANQUILO"}],
+            options: [{ text: "Siguiente", next: -1 }]
+        }
+            ],
+            justicia: [
+                {
+                    text: "Integrador: A veces puede haber problemas. Por ejemplo, que no te paguen o que alguien te trate mal.",
+                    visuals: [{icon: ICONS.problema, label: "PROBLEMA"}, {icon: ICONS.ayuda, label: "PEDIR AYUDA"}],
+                    options: [{ text: "Siguiente", next: 1 }]
+                },
+                {
+                    text: "Alumno: ¿Qué puedo hacer, no me gustan los problemas?",
+                    visuals: [{icon: ICONS.persona, label: "YO"}, {icon: ICONS.ayuda, label: "AYUDA"}],
+                    options: [{ text: "Siguiente", next: 2 }]
+                },
+                {
+                    text: "Integrador: Puedes hablar con tu familia o conmigo. No estás solo.",
+                    visuals: [{icon: ICONS.familia, label: "FAMILIA"}, {icon: ICONS.apoyo, label: "APOYO"}],
+                    options: [{ text: "Siguiente", next: 3 }]
+                },
+                {
+                    text: "Alumno: Vale. Pediré ayuda, gracias.",
+                    visuals: [{icon: ICONS.correcto, label: "BIEN"}, {icon: ICONS.apoyo, label: "ACOMPAÑADO"}],
+                    options: [{ text: "Siguiente", next: -1 }]
+                }
+            ]
+        };
+
+        let currentScenarioKey = null;
+        let currentStep = 0;
+
+        function startScenario(key) {
+            currentScenarioKey = key;
+            currentStep = 0;
+            
+            document.getElementById('sc-welcome').classList.add('hidden');
+            document.getElementById('sc-active').classList.remove('hidden');
+            document.getElementById('sc-active').classList.add('flex');
+            document.getElementById('sc-chat-area').innerHTML = '';
+            
+            updateProgressDots();
+
+            document.querySelectorAll('[id^="btn-sc-"]').forEach(b => {
+                b.classList.remove('border-blue-500', 'bg-blue-50');
+                b.classList.add('border-slate-100', 'bg-white');
+            });
+            document.getElementById('btn-sc-' + key).classList.add('border-blue-500', 'bg-blue-50');
+
+            renderStep();
+        }
+
+        function updateProgressDots() {
+            const progress = document.getElementById('sc-progress-bar');
+            if (!progress || !currentScenarioKey) return;
+            const totalSteps = scenarios[currentScenarioKey].length;
+            progress.innerHTML = '';
+            for(let i = 0; i < totalSteps; i++) {
+                const dot = document.createElement('div');
+                dot.className = `h-2 rounded-full transition-all duration-300 ${i <= currentStep ? 'bg-blue-600 w-6' : 'bg-slate-200 w-2'}`;
+                progress.appendChild(dot);
+            }
+        }
+
+        function renderStep() {
+            const scenario = scenarios[currentScenarioKey];
+            const stepData = scenario[currentStep];
+
+            const visualContainer = document.getElementById('sc-visual-support');
+            visualContainer.innerHTML = '';
+            stepData.visuals.forEach(v => {
+                const box = document.createElement('div');
+                box.className = "flex flex-col items-center gap-2 animate-in zoom-in duration-300 pictogram-card p-3 rounded-3xl bg-slate-50 border-2 active";
+                box.innerHTML = `
+                    <div class="bg-white p-4 rounded-2xl text-blue-600 shadow-sm">
+                        <i data-lucide="${v.icon}" class="w-14 h-14"></i>
+                    </div>
+                    <span class="text-[9px] font-black uppercase text-slate-500 tracking-wider">${v.label}</span>
+                `;
+                visualContainer.appendChild(box);
+            });
+
+            const chatArea = document.getElementById('sc-chat-area');
+            const isDocente = stepData.text.startsWith("Docente") || stepData.text.startsWith("Integrador");
+            
+            const bubble = document.createElement('div');
+            bubble.className = `chat-bubble flex items-start gap-4 mb-4 ${isDocente ? '' : 'flex-row-reverse'}`;
+            bubble.innerHTML = `
+<div class="flex flex-col items-center gap-1 flex-shrink-0">
+    <div class="w-12 h-12 rounded-2xl flex items-center justify-center shadow-sm ${isDocente ? 'bg-blue-600 text-white' : 'bg-emerald-500 text-white'}">
+        ${
+            isDocente
+                ? `<i data-lucide="award" class="w-6 h-6"></i>`
+                : `<i data-lucide="graduation-cap" class="w-6 h-6"></i>`
+        }
+    </div>
+    
+    <span class="text-[10px] font-bold uppercase tracking-wider ${isDocente ? 'text-blue-700' : 'text-emerald-700'}">
+        ${isDocente ? 'Integrador' : 'Alumno'}
+    </span>
+</div>
+
+<div class="p-5 rounded-[2rem] text-sm md:text-base font-bold leading-tight max-w-[85%] shadow-md border-2 ${isDocente ? 'bg-white rounded-tl-none border-slate-100 text-slate-800' : 'bg-blue-600 text-white rounded-tr-none border-blue-700'}">
+    ${stepData.text.split(': ')[1]}
+</div>
+            `;
+            
+            chatArea.appendChild(bubble);
+            
+            setTimeout(() => {
+                chatArea.scrollTo({ top: chatArea.scrollHeight, behavior: 'smooth' });
+            }, 100);
+
+            const actionsContainer = document.getElementById('action-buttons-container');
+            actionsContainer.innerHTML = '';
+            stepData.options.forEach(opt => {
+                const btn = document.createElement('button');
+                btn.className = "bg-blue-600 text-white px-8 py-4 rounded-2xl text-sm font-black hover:bg-blue-700 transition-all shadow-lg flex items-center gap-2 uppercase tracking-wide";
+                btn.innerHTML = `${opt.text} <i data-lucide="arrow-right" class="w-4 h-4"></i>`;
+                btn.onclick = () => {
+                    if (opt.next === -1) {
+                        finishScenario();
+                    } else {
+                        currentStep = opt.next;
+                        updateProgressDots();
+                        renderStep();
+                    }
+                };
+                actionsContainer.appendChild(btn);
+            });
+
+            lucide.createIcons();
+        }
+
+        function finishScenario() {
+            const chatArea = document.getElementById('sc-chat-area');
+            const finalMsg = document.createElement('div');
+            finalMsg.className = "flex flex-col items-center justify-center py-10 space-y-4 animate-in fade-in";
+            finalMsg.innerHTML = `
+                <div class="bg-emerald-100 p-6 rounded-full text-emerald-600 shadow-sm border-4 border-emerald-50">
+                    <i data-lucide="party-popper" class="w-12 h-12"></i>
+                </div>
+                <h4 class="font-black text-slate-800 uppercase text-lg">¡APRENDIDO!</h4>
+                <p class="text-xs text-slate-500 font-bold uppercase">Has terminado este tema correctamente.</p>
+            `;
+            chatArea.appendChild(finalMsg);
+            document.getElementById('action-buttons-container').innerHTML = '';
+            
+            setTimeout(() => {
+                chatArea.scrollTo({ top: chatArea.scrollHeight, behavior: 'smooth' });
+            }, 100);
+
+            lucide.createIcons();
+        }
+
+        function resetScenario() {
+            if (currentScenarioKey) startScenario(currentScenarioKey);
+        }
+    </script>
+</body>
+</html>
